@@ -317,11 +317,30 @@
           function resizeHero(){ if (window.__heroResize) window.__heroResize(); }
           function buildDots(){
             dots = [];
-            var GAP = 12;
-            /* letter A (lambda, no crossbar, splayed feet) on the right — SMALL: sits fully inside the top of the hero, clear of the stats / boxes below */
-            var apexX = W * 0.79, apexY = H * 0.05;
-            var leftX = W * 0.63, rightX = W * 0.95, baseY = H * 0.44;
-            var thick = Math.max(30, Math.min(60, W * 0.042));
+            var mobile = W <= 860;
+            var GAP = mobile ? 15 : 12;
+            /* letter A (lambda, no crossbar, splayed feet) on the right — sits fully inside the top of the hero, clear of the stats / boxes below */
+            var apexX, apexY, leftX, rightX, baseY, thick;
+            if (mobile) {
+              /* PHONE: scale the A DOWN hard and keep it FULLY inside the hero with margin:
+                 base stays ABOVE the headline top, right leg + thickness + glow end inside the right edge */
+              thick = Math.max(15, Math.min(28, W * 0.052));
+              var padTop = W <= 560 ? 132 : 172;         /* .hero padding-top at this width */
+              var headTop = padTop + 46;                 /* kicker line + h1 margin-top */
+              apexY = 84;
+              var aH = Math.min(H * 0.25, W * 0.44, headTop - apexY - 10);
+              aH = Math.max(52, aH);
+              baseY = apexY + aH;
+              rightX = W - 16 - thick - 8;               /* dot extent + glow halo stay on-canvas */
+              leftX = rightX - aH * 1.18;
+              apexX = (leftX + rightX) / 2 + aH * 0.06;
+            } else {
+              apexX = W * 0.79; apexY = H * 0.05;
+              leftX = W * 0.63; rightX = W * 0.95; baseY = H * 0.44;
+              thick = Math.max(30, Math.min(60, W * 0.042));
+            }
+            /* remember the A's centre as fractions so the fly-to-rail dots launch from the real A */
+            window.__aGeom = {fx: apexX / Math.max(1, W), fy: ((apexY + baseY) / 2) / Math.max(1, H)};
             for (var x = GAP / 2; x < W; x += GAP) {
               for (var y = GAP / 2; y < H; y += GAP) {
                 var dL = distToSeg(x, y, apexX, apexY, leftX, baseY);
@@ -550,7 +569,8 @@
           var cv = document.getElementById("dotsA");
           if (!cv) return {x: window.innerWidth * 0.79, y: window.innerHeight * 0.3};
           var r = cv.getBoundingClientRect();
-          return {x: r.left + r.width * 0.79, y: r.top + r.height * 0.24};
+          var g = window.__aGeom || {fx: 0.79, fy: 0.24};
+          return {x: r.left + r.width * g.fx, y: r.top + r.height * g.fy};
         }
         function railCenters(){
           var out = [];
@@ -564,12 +584,14 @@
           if (!flyCtx) { onDone(); return; }
           sizeFlyCanvas();
           var dots = [];
-          var N = 24;
+          var mob = window.innerWidth <= 860;
+          var N = mob ? 16 : 24;
           var xs = fromPts.map(function(q){ return q.x; }), ys = fromPts.map(function(q){ return q.y; });
           var clustered = (Math.max.apply(null, xs) - Math.min.apply(null, xs)) < 10;
           var txs = toPts.map(function(q){ return q.x; });
           var toClustered = (Math.max.apply(null, txs) - Math.min.apply(null, txs)) < 10;
-          var jx = clustered ? 150 : 10, jy = clustered ? 110 : 10;
+          var jx = clustered ? (mob ? 78 : 150) : 10, jy = clustered ? (mob ? 62 : 110) : 10;
+          var sjx = mob ? 68 : 150, sjy = mob ? 54 : 110;
           for (var i = 0; i < N; i++) {
             var s = fromPts[i % fromPts.length];
             var tg = toPts[i % toPts.length];
@@ -577,8 +599,8 @@
             dots.push({
               sx: s.x + (Math.random() - 0.5) * jx,
               sy: s.y + (Math.random() - 0.5) * jy,
-              tx: tg.x + (isKey ? (Math.random() - 0.5) * (toClustered ? 60 : 0) : (Math.random() - 0.5) * (toClustered ? 150 : 16)),
-              ty: tg.y + (isKey ? (Math.random() - 0.5) * (toClustered ? 44 : 0) : (Math.random() - 0.5) * (toClustered ? 110 : 16)),
+              tx: tg.x + (isKey ? (Math.random() - 0.5) * (toClustered ? 60 : 0) : (Math.random() - 0.5) * (toClustered ? sjx : 16)),
+              ty: tg.y + (isKey ? (Math.random() - 0.5) * (toClustered ? 44 : 0) : (Math.random() - 0.5) * (toClustered ? sjy : 16)),
               bend: (Math.random() - 0.5) * 130,
               delay: Math.random() * 90,
               size: isKey ? 4.2 : 2 + Math.random() * 1.8
@@ -634,12 +656,14 @@
           var heroEl0 = document.getElementById("sec-hero");
           /* EARLY trigger: fly as soon as the user scrolls a little (~10-15% of hero height, 80-120px) */
           var earlyThreshold = heroEl0 ? Math.max(80, Math.min(120, heroEl0.offsetHeight * 0.12)) : 100;
-          if (reduced || !finePointer || window.innerWidth <= 1180) {
+          if (reduced) {
+            /* only an explicit OS reduced-motion setting skips the flight */
             var past0 = window.scrollY > earlyThreshold;
-            document.body.classList.toggle("rail-docked", past0 && window.innerWidth > 1180);
+            document.body.classList.toggle("rail-docked", past0);
             railState = past0 ? "docked" : "home";
             return;
           }
+          /* mouse AND touch, wide AND narrow: the dots always FLY — no fade-only fallback */
           var want = window.scrollY > earlyThreshold;
           if (want && railState === "home") startFlyOut();
           else if (!want && railState === "docked") startFlyBack();
