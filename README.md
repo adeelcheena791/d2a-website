@@ -1,0 +1,34 @@
+# D2A — Data to Actions
+
+Official website of **D2A (Data to Actions)**, a data and AI services team based in Zhengzhou, Henan, China.
+
+We turn complex information into intelligent products, clearer decisions, and meaningful action.
+
+## Pages
+
+- **Home** — who we are, who we serve, how we work
+- **Services** — Data Science, Analytics & BI, Data Engineering, Machine Learning
+- **AI capabilities** — NLP & Text Analytics, LLM Applications & RAG, AI Agents & Automation, AI Backends & Integration
+- **About** — the company, our principles, our team
+- **Projects** — selected work, including this website
+- **Contact** — 3-step project inquiry form
+
+## Team
+
+- Muhammad Adeel
+- Rais Arslan
+- Hasnain Ahmed
+
+## Tech
+
+Plain HTML, CSS and JavaScript in a single page — no build step. Canvas-based dot-particle animations (hero letter, cursor bubble, scroll rail), hash routing between the five pages, and a multi-step contact form.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder with any static server, e.g. XAMPP / Apache or `python -m http.server`.
+
+## Contact
+
+- Email: info@d2a.pro
+- Phone: +86 166 9603 7595
+- HQ: Zhengzhou, Henan, China

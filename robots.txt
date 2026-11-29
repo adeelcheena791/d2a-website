@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adeelcheena791.github.io/d2a-website/sitemap.xml
