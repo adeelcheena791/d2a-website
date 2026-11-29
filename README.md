@@ -2,9 +2,9 @@
 
 Official website of **D2A (Data to Actions)**, a data and AI services team based in Zhengzhou, Henan, China.
 
-We turn complex information into intelligent products, clearer decisions, and meaningful action.
-
 **Live website:** https://d2a-website.netlify.app/
+
+We turn complex information into intelligent products, clearer decisions, and meaningful action.
 
 ## Pages
 
@@ -21,9 +21,15 @@ We turn complex information into intelligent products, clearer decisions, and me
 - Rais Arslan
 - Hasnain Ahmed
 
+## Files
+
+- `index.html` — page structure and content for all five pages
+- `styles.css` — all design: layout, colours, fonts, responsive rules, animation styles
+- `script.js` — all behaviour: hash routing between pages, canvas dot-particle animations (hero letter, cursor bubble, scroll rail), counters, marquee and the 3-step contact form
+
 ## Tech
 
-Plain HTML, CSS and JavaScript in a single page — no build step. Canvas-based dot-particle animations (hero letter, cursor bubble, scroll rail), hash routing between the five pages, and a multi-step contact form.
+Plain HTML, CSS and JavaScript — three separate files, no build step, no framework. Canvas-based dot-particle animations (hero letter, cursor bubble, scroll rail), hash routing between the five pages, and a multi-step contact form.
 
 ## Run locally
 
