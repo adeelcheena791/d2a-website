@@ -3,6 +3,7 @@
 Official website of **D2A (Data to Actions)**, a data and AI services team based in Zhengzhou, Henan, China.
 
 We turn complex information into intelligent products, clearer decisions, and meaningful action.
+**Live website:** https://d2a-website.netlify.app/
 
 ## Pages
 
