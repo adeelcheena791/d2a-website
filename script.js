@@ -1,3 +1,4 @@
+/* D2A — Data to Actions | script.js — all behaviour: page routing, canvas dot-particle animations, counters, marquee and the contact form. */
 (function(){
         "use strict";
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
